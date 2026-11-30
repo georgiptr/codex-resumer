@@ -1,0 +1,39 @@
+[package]
+name = "codexresumer"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Portable Windows tray app that resumes an explicitly armed Codex chat after its usage limit resets"
+authors = ["Georgi Petrov"]
+license = "MIT"
+repository = "https://github.com/georgiptr/codex-resumer"
+publish = false
+build = "build.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std", "serde"] }
+regex = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+windows = { version = "0.62.2", features = [
+    "Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem",
+    "Win32_System_Com", "Win32_System_Ole", "Win32_System_Variant",
+    "Win32_System_Threading", "Win32_System_LibraryLoader", "Win32_System_Console",
+    "Win32_UI_Accessibility", "Win32_UI_Controls", "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging", "Win32_Graphics_Gdi",
+] }
+
+[build-dependencies]
+embed-resource = "3"
+
+# Release builds optimize for runtime speed. Panics keep unwinding so a worker
+# bug cannot silently end the whole app.
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = true
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"

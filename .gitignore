@@ -1,0 +1,12 @@
+codex-resumer.log
+/target/
+/development/
+/codexresumer.toml
+/state.json
+/state.tmp
+/codexresumer.log*
+/probe.txt
+/dist/
+*.profraw
+AGENTS.local.md
+/.local/
